@@ -21,6 +21,9 @@ module Dummy
 
     config.active_job.queue_adapter = :delayed_job
 
+    # disable query cache
+    config.active_support.executor_around_test_case = false
+
     database = ENV['DATABASE'] ? "database_#{ENV['DATABASE']}" : "database"
     database += "_multi" if ENV['DATABASE_CONFIG'] == 'multi'
     config.paths["config/database"] = "config/#{database}.yml"
